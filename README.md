@@ -36,7 +36,40 @@ cmake --build --preset conan-release --parallel
 ctest --preset conan-release --output-on-failure
 ```
 
-To use it in your own CMake project, add it as a subdirectory.
+## Use it in another project
+
+Create the package in your local Conan cache. This also runs the tests.
+
+```sh
+conan create . --build=missing
+```
+
+It is not on ConanCenter, so do this once on every machine that needs it. Then require it in the other project's `conanfile.py`:
+
+```python
+def requirements(self):
+    self.requires("astro-units/0.1.0")
+```
+
+or in its `conanfile.txt`:
+
+```ini
+[requires]
+astro-units/0.1.0
+
+[generators]
+CMakeDeps
+CMakeToolchain
+```
+
+Link the `astro_units` target in CMake. The Conan profile needs `compiler.cppstd=23` or newer.
+
+```cmake
+find_package(astro_units CONFIG REQUIRED)
+target_link_libraries(my_app PRIVATE astro_units)
+```
+
+Without Conan, add the repository as a subdirectory. The target has the same name.
 
 ```cmake
 add_subdirectory(astro-units)
