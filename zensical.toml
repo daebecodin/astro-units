@@ -1,0 +1,83 @@
+# The documentation site. Preview it with "zensical serve" and build it with "zensical build".
+# All settings: https://zensical.org/docs/setup/basics/
+[project]
+site_name = "astro-units"
+site_description = "Physical units for astronomy in C++23"
+site_url = "https://daebecodin.github.io/astro-units/"
+repo_url = "https://github.com/daebecodin/astro-units"
+repo_name = "daebecodin/astro-units"
+extra_css = ["stylesheets/extra.css"]
+extra_javascript = ["javascripts/plots.js", "javascripts/mathjax.js", "https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"]
+nav = [
+  { "Welcome" = "index.md" },
+  { "Quick-start guide" = [
+    { "Installation" = "quickstart/installation.md" },
+    { "Your first quantity" = "quickstart/first-quantity.md" },
+  ]},
+  { "API documentation" = [
+    { "Overview" = "api/index.md" },
+    { "Quantities" = "api/quantities.md" },
+    { "Vectors and angles" = "api/vectors-and-angles.md" },
+    { "Unit systems" = "api/unit-systems.md" },
+    { "Printing" = "api/printing.md" },
+    { "Your own units" = "api/custom-units.md" },
+    { "Units and constants" = "api/units.md" },
+    { "Cheat sheet" = "api/cheat-sheet.md" },
+  ]},
+  { "Research" = [
+    { "Overview" = "research/index.md" },
+    { "Weighing a black hole" = "research/black-hole.md" },
+    { "Transfers between planets" = "research/transfers.md" },
+  ]},
+]
+
+[project.theme]
+variant = "classic"
+language = "en"
+features = [
+  "content.code.annotate",
+  "content.code.copy",
+  "content.tabs.link",
+  "navigation.footer",
+  "navigation.indexes",
+  "navigation.instant",
+  "navigation.sections",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+  "toc.follow",
+]
+
+[[project.theme.palette]]
+scheme = "slate"
+primary = "black"
+accent = "light blue"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+scheme = "default"
+primary = "black"
+accent = "light blue"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[project.markdown_extensions]
+admonition = {}
+attr_list = {}
+md_in_html = {}
+tables = {}
+toc.permalink = true
+pymdownx.arithmatex.generic = true
+pymdownx.details = {}
+pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.line_spans = "__span"
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.snippets.base_path = ["."]
+pymdownx.snippets.check_paths = true
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
+pymdownx.tabbed.alternate_style = true
+pymdownx.tasklist.custom_checkbox = true
